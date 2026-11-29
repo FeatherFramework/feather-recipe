@@ -6,6 +6,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 class WeaponInstallation(unittest.TestCase):
+    def test_current_weapons_catalog_import_and_quantity_settings(self):
+        recipe=(ROOT / 'recipe.yaml').read_text()
+        path='./resources/[feather]/feather-weapons/sql/install_items.sql'
+        self.assertEqual(recipe.count('file: '+path),1)
+        self.assertGreater(recipe.index('file: '+path),recipe.index('file: ./resources/[feather]/feather-inventory/database/character_ammunition.sql'))
+        cfg=(ROOT / 'server.cfg').read_text()
+        for name in ('feather_throwable_quantities','feather_regular_arrows','feather_throwing_knife_quantities','feather_special_arrows','feather_poison_knives'):
+            self.assertNotIn('setr '+name+' ',cfg,'supported features default on in Weapons and Inventory')
+
     def test_tomahawk_is_an_actual_unit_without_generic_use(self):
         seed=(ROOT / 'database/seed.sql').read_text(encoding='utf-8')
         row=next(line for line in seed.splitlines() if "('weapon_thrown_tomahawk'," in line)
@@ -48,7 +57,8 @@ class WeaponInstallation(unittest.TestCase):
         migration = (ROOT / 'database/migration.sql').read_text()
         self.assertNotIn('CREATE TABLE IF NOT EXISTS feather_character_ammunition', migration)
         self.assertNotIn('CREATE TABLE IF NOT EXISTS feather_ammunition_operations', migration)
-        self.assertIn('0.14.3', (ROOT / 'README.md').read_text())
+        self.assertIn('0.19.0', (ROOT / 'README.md').read_text())
+        self.assertIn('SynchronizeWeaponCatalog', (ROOT / 'README.md').read_text())
 
 if __name__ == '__main__':
     unittest.main()

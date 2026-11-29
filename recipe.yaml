@@ -2,7 +2,7 @@ $engine: 3
 $onesync: on
 name: Feather
 description: The official recipe for Feather Framework.
-version: 2.4.1
+version: 2.5.0
 author: bcc
 
 tasks:
@@ -182,6 +182,10 @@ tasks:
   # Inventory also verifies this schema before readiness on every normal start.
   - action: query_database
     file: ./resources/[feather]/feather-inventory/database/character_ammunition.sql
+
+  # Current Weapons catalog for clean alpha installs.
+  - action: query_database
+    file: ./resources/[feather]/feather-weapons/sql/install_items.sql
 
   # Organizations (canonical business identity; server-only Lua)
   - action: download_github
