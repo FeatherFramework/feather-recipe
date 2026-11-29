@@ -2,6 +2,8 @@
 
 > This is the official recipe for the Feather Framework
 
+Current recipe version: **2.5.0**. See [release notes](RELEASE_NOTES.md).
+
 ## Features
 
 - Contract-based Core account identity, sessions, RPC, events, providers, policies, and guards
@@ -86,9 +88,26 @@ branches first. See Medical's README for changing settings and troubleshooting.
 
 ## Weapons ammunition installation
 
-This recipe requires the Inventory **0.14.3 or newer** runtime package containing
-`database/character_ammunition.sql`. Publish that tested Inventory release before
-merging/deploying this recipe change: `releases/latest` must contain the new file.
+Fresh alpha installs import Weapons `sql/install_items.sql` after Inventory's
+ammunition schema. This is the current complete catalog, including Bow, all
+supported arrows and Regular/Poison knife ammunition. Weapons downloads its full
+resource tree from main, including categorized runtime folders and config files.
+Weapons settings live in `feather-weapons/configs/config.lua` and store settings
+in `feather-weapons/configs/shop_config.lua`. The recipe downloads both with the
+resource and its updated manifest.
+The paired Inventory build must include `SynchronizeWeaponCatalog`. Weapons uses
+that export during startup to apply its canonical item catalog transactionally.
+The generated SQL and startup synchronization use the same definition values.
+The five supported quantity/ammunition features default on in the paired
+Weapons and Inventory code; server.cfg does not repeat their defaults. Use both
+updated implementations when publishing this recipe update. Explicit replicated
+zero overrides are optional; retired research and diagnostics remain off.
+
+This recipe requires Inventory **0.19.0 or newer**, including
+`database/character_ammunition.sql` and `SynchronizeWeaponCatalog`, together with
+the Weapons **0.27.0** layout/defaults. Publish the paired tested releases before
+merging/deploying this recipe change: Inventory `releases/latest` must provide
+the updated package.
 Weapons and its declared dependencies are already downloaded and started in the
 required order. No development commands, ammunition grants or manual SQL import
 are needed for a new install.
