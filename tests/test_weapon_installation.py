@@ -57,7 +57,7 @@ class WeaponInstallation(unittest.TestCase):
         migration = (ROOT / 'database/migration.sql').read_text()
         self.assertNotIn('CREATE TABLE IF NOT EXISTS feather_character_ammunition', migration)
         self.assertNotIn('CREATE TABLE IF NOT EXISTS feather_ammunition_operations', migration)
-        self.assertIn('0.19.0', (ROOT / 'README.md').read_text())
+        self.assertIn('0.20.0', (ROOT / 'README.md').read_text())
         self.assertIn('SynchronizeWeaponCatalog', (ROOT / 'README.md').read_text())
 
 if __name__ == '__main__':
