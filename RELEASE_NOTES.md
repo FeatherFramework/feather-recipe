@@ -1,3 +1,14 @@
+# Recipe 2.5.1
+
+- Align all 130 Weapons seed display names/descriptions with Weapons 0.28.0.
+- Keep utility and quantity defaults in the paired resource code; no redundant
+  enable convars or duplicate throwable carrier purchases.
+- Requires Inventory 0.20.0, Weapons 0.28.0, Shops 0.6.0 and Menu 2.0.0-alpha.12.
+
+Seven recipe checks pass. Paired development-server acceptance passed; a complete
+fresh recipe installation of this exact release batch has not been rerun. Merge
+after the paired resource releases are available. This is not an upgrade script.
+
 # Recipe 2.5.0
 
 - Import the current generated Weapons catalog after Inventory's packaged schema.

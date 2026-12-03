@@ -2,7 +2,7 @@
 
 > This is the official recipe for the Feather Framework
 
-Current recipe version: **2.5.0**. See [release notes](RELEASE_NOTES.md).
+Current recipe version: **2.5.1**. See [release notes](RELEASE_NOTES.md).
 
 ## Features
 
@@ -103,9 +103,9 @@ Weapons and Inventory code; server.cfg does not repeat their defaults. Use both
 updated implementations when publishing this recipe update. Explicit replicated
 zero overrides are optional; retired research and diagnostics remain off.
 
-This recipe requires Inventory **0.19.0 or newer**, including
+This recipe requires Inventory **0.20.0 or newer**, including
 `database/character_ammunition.sql` and `SynchronizeWeaponCatalog`, together with
-the Weapons **0.27.0** layout/defaults. Publish the paired tested releases before
+the Weapons **0.28.0** catalog/defaults and Shops **0.6.0** baskets. Publish the paired tested releases before
 merging/deploying this recipe change: Inventory `releases/latest` must provide
 the updated package.
 Weapons and its declared dependencies are already downloaded and started in the
@@ -120,5 +120,12 @@ readiness; they are not automatically altered or repaired. This recipe remains a
 clean-install bootstrap, not an upgrade script to run over an existing server.
 
 Run recipe contract checks with `python -m unittest discover -s tests`.
+
+Current Weapons/Inventory utility features default on; do not add redundant
+utility/Lasso/Binoculars/Camera/Lantern/Metal Detector/Fishing Rod enable convars
+to server.cfg. Explicit replicated0 remains an operator opt-out. Current catalog
+throwables use loose ammunition and character quantities, not purchased serialized
+carriers; no extra SQL import or recipe enable switch is needed for their runtime
+admission. Deploy matching resource versions together.
 
 Native firearms and the five supported melee weapons are seeded with usable=0; equipment uses the native Weapons coordinator. Existing installations receive the corresponding definition-only update through Inventory startup; do not reimport seed.sql over a running database for this change.
